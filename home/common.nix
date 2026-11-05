@@ -49,7 +49,7 @@ in
 
   home.packages = [
     (inputs.nixpkgs-mv2.legacyPackages.x86_64-linux.chromium.override {
-      commandLineArgs = "--disable-features=ExtensionManifestV2Disabled,ExtensionManifestV2Unsupported --enable-features=AllowLegacyMV2Extensions";
+      commandLineArgs = "--password-store=basic --disable-features=ExtensionManifestV2Disabled,ExtensionManifestV2Unsupported --enable-features=AllowLegacyMV2Extensions";
     })
   ];
 
