@@ -62,10 +62,11 @@ in
     btop
     gcr_3
     protontricks
-    bottles
+    (bottles.override { removeWarningPopup = true; })
     redshift
     texstudio
     texlive.combined.scheme-full
+    poppler-utils
   ];
 
   programs.nixcord = {

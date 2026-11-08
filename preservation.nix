@@ -54,6 +54,7 @@
           "Desktop"
           "Documents"
           ".config/fcitx5/conf"
+          ".local/share/bottles"
           ".local/share/Steam"
           ".steam"
           ".local/state/wireplumber"
