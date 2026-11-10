@@ -108,6 +108,10 @@ in
         0
         1
       ];
+      "Logitech_G304/Properties/libinput_Accel_Profile_Enabled" = [
+        0
+        1
+      ];
     };
 
     xfce4-desktop = {

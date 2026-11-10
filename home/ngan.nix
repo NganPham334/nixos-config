@@ -128,7 +128,7 @@ in
         };
         volumeBooster = {
           enable = true;
-          multiplier = 5.0;
+          multiplier = 3.0;
         };
       };
 
@@ -138,7 +138,7 @@ in
       settings = {
         hardwareVideoAcceleration = true;
         staticTitle = true;
-        customTitleBar = true;
+        customTitleBar = false;
         tray = false;
         minimizeToTray = false;
       };
