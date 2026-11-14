@@ -18,4 +18,11 @@
   # Extras not captured by nixos-generate-config
   boot.kernelModules = [ "uinput" ];
   hardware.i2c.enable = true; # ddcutil monitor control
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+    # battery percentage for devices
+    settings.General.Experimental = true;
+  };
 }

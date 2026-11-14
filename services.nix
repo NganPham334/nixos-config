@@ -16,7 +16,12 @@
     bantime = "24h";
   };
 
-  virtualisation.docker.enable = true;
+  services.blueman.enable = true;
+
+  virtualisation.docker = {
+    enable = true;
+    autoPrune.enable = true;
+  };
 
   programs.steam = {
     enable = true;

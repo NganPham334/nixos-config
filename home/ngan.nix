@@ -62,7 +62,9 @@ in
     btop
     gcr_3
     protontricks
-    (bottles.override { removeWarningPopup = true; })
+    faugus-launcher
+    mangohud
+    gamescope
     redshift
     texstudio
     texlive.combined.scheme-full

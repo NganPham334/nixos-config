@@ -9,7 +9,6 @@
       commonMountOptions = [ "x-gvfs-hide" ];
 
       directories = [
-        "/etc/nixos"
         "/var/lib/bluetooth"
         "/var/lib/docker"
         "/var/lib/systemd/timers"
@@ -54,7 +53,11 @@
           "Desktop"
           "Documents"
           ".config/fcitx5/conf"
-          ".local/share/bottles"
+          ".config/faugus-launcher"
+          ".local/share/faugus-launcher"
+          ".local/state/faugus-launcher"
+          "Faugus" # wine prefixes
+          ".local/share/umu" # UMU Steam Linux Runtime + UMU-managed Proton
           ".local/share/Steam"
           ".steam"
           ".local/state/wireplumber"
@@ -65,10 +68,8 @@
           "Storage"
           ".local/share/opencode"
           ".local/state/opencode"
-          ".docker"
           ".cache/mesa_shader_cache" # without this ghostty is dog slow on first launch, even with the daemon
           ".config/chromium"
-          ".cache/chromium"
         ];
       };
     };
