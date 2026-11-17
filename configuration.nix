@@ -36,8 +36,12 @@
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-generations +3";
   };
+
+  systemd.services.nix-gc.script = lib.mkForce ''
+    ${lib.getExe' config.nix.package "nix-env"} -p /nix/var/nix/profiles/system --delete-generations +3
+    exec ${lib.getExe' config.nix.package "nix-collect-garbage"}
+  '';
 
   # Time & locale
   time.timeZone = "Asia/Ho_Chi_Minh";
