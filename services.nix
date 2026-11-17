@@ -1,5 +1,18 @@
 { pkgs, ... }:
 
+let
+  # documentation.doc.enable (on by default) adds "doc" to
+  # environment.extraOutputsToInstall, and buildEnv resolves that with
+  # `drv ? doc`. Python exposes its docs as a passthru `doc` derivation
+  # (not an output), so it gets pulled into the system closure -- and it
+  # fails to build with the current sphinx/docutils. Drop only that
+  # passthru so the interpreters themselves build as usual.
+  withoutDocs =
+    p:
+    p.overrideAttrs (old: {
+      passthru = builtins.removeAttrs (old.passthru or { }) [ "doc" ];
+    });
+in
 {
   services.openssh = {
     enable = true;
@@ -50,6 +63,9 @@
   programs.onlyoffice.enable = true;
 
   environment.systemPackages = with pkgs; [
+    (withoutDocs python311)
+    (withoutDocs python313)
+    (withoutDocs python315)
     xinit
     sops
     age

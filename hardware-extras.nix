@@ -7,6 +7,9 @@
     device = "nodev";
     efiSupport = true;
     useOSProber = true;
+    splashImage = ./assets/grub-splash.png;
+    backgroundColor = "#000000";
+    splashMode = "normal";
   };
   boot.loader.efi.canTouchEfiVariables = true;
 

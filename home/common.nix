@@ -28,6 +28,14 @@ let
       '';
 in
 {
+  programs.uv = {
+    enable = true;
+    settings = {
+      python-downloads = "never";
+      python-preference = "only-system";
+    };
+  };
+
   programs.firefox.enable = true;
 
   xdg.mimeApps = {

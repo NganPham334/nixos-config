@@ -17,10 +17,27 @@
 
   # Nix
   nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+
+    substituters = [
+      "https://mirror.sjtu.edu.cn/nix-channels/store"
+      "https://mirrors.ustc.edu.cn/nix-channels/store"
+    ];
+
+    http-connections = 16;
+    download-attempts = 10;
+    stalled-download-timeout = 20;
+  };
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-generations +3";
+  };
 
   # Time & locale
   time.timeZone = "Asia/Ho_Chi_Minh";
