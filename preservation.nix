@@ -71,6 +71,7 @@
           ".cache/mesa_shader_cache" # without this ghostty is dog slow on first launch, even with the daemon
           ".cache/uv" # uv package/wheel cache
           ".config/chromium"
+          ".config/obsidian"
         ];
       };
     };

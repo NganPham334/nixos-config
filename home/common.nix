@@ -26,6 +26,20 @@ let
         if grep -q 'panel-2' $out; then echo "panel-2 still present" >&2; exit 1; fi
         grep -q 'value="pulseaudio"' $out || { echo "pulseaudio plugin missing" >&2; exit 1; }
       '';
+
+  keyboardShortcuts = pkgs.writeShellScript "keyboard-shortcuts" ''
+    sleep 5
+    xfconf-query() { ${pkgs.xfconf}/bin/xfconf-query "$@"; }
+    xfconf-query -c xfce4-keyboard-shortcuts -n -t string -p '/commands/custom/<Primary>space' -s 'fcitx5-remote -t'
+    xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Primary><Alt>t' -s 'ghostty +new-window'
+    for i in 1 2 3 4 5 6; do
+      xfconf-query -c xfce4-keyboard-shortcuts -n -t string -p "/xfwm4/custom/<Super>$i" -s "workspace_''${i}_key"
+      xfconf-query -c xfce4-keyboard-shortcuts -n -t string -p "/xfwm4/custom/<Super><Shift>$i" -s "move_window_workspace_''${i}_key"
+    done
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+      xfconf-query -c xfce4-keyboard-shortcuts -n -t string -p "/xfwm4/custom/<Primary>F$i" -s ""
+    done
+  '';
 in
 {
   programs.uv = {
@@ -48,6 +62,7 @@ in
       "x-scheme-handler/https" = "firefox.desktop";
       "x-scheme-handler/about" = "firefox.desktop";
       "x-scheme-handler/unknown" = "firefox.desktop";
+      "x-scheme-handler/obsidian" = "md.obsidian.Obsidian.desktop";
     };
   };
 
@@ -56,8 +71,28 @@ in
   '';
 
   home.packages = [
-    (inputs.nixpkgs-mv2.legacyPackages.x86_64-linux.chromium.override {
-      commandLineArgs = "--password-store=basic --disable-features=ExtensionManifestV2Disabled,ExtensionManifestV2Unsupported --enable-features=AllowLegacyMV2Extensions";
+    # chromium comes from the pinned nixpkgs-mv2 (MV2 extensions), whose glib is
+    # older than the system's, so GTK refuses to load the system fcitx5 immodule
+    # (no Vietnamese input in chromium at all). Ship an immodule built from the
+    # same pin and point GTK at it.
+    (let
+      mv2 = inputs.nixpkgs-mv2.legacyPackages.x86_64-linux;
+      gtkImModules = pkgs.runCommand "gtk-immodules-mv2" { } ''
+        GTK_PATH=${mv2.fcitx5-gtk}/lib/gtk-3.0 \
+          ${mv2.gtk3.dev}/bin/gtk-query-immodules-3.0 > $out
+      '';
+    in
+    pkgs.symlinkJoin {
+      name = "chromium";
+      paths = [
+        (mv2.chromium.override {
+          commandLineArgs = "--password-store=basic --disable-features=ExtensionManifestV2Disabled,ExtensionManifestV2Unsupported --enable-features=AllowLegacyMV2Extensions";
+        })
+      ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/chromium --set GTK_IM_MODULE_FILE ${gtkImModules}
+      '';
     })
   ];
 
@@ -152,7 +187,7 @@ in
     [Desktop Entry]
     Type=Application
     Name=keyboard shortcuts
-    Exec=sh -c "sleep 5 && xfconf-query -c xfce4-keyboard-shortcuts -n -t string -p '/commands/custom/<Primary>space' -s 'fcitx5-remote -t' && xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Primary><Alt>t' -s 'ghostty +new-window'"
+    Exec=${keyboardShortcuts}
   '';
 
   home.stateVersion = "26.05";

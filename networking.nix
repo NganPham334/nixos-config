@@ -17,7 +17,7 @@
       ];
       Domains = [ "~." ];
       DNSOverTLS = "true";
-      DNSSEC = "allow-downgrade";
+      DNSSEC = "no";
     };
   };
 

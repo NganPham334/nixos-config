@@ -161,6 +161,8 @@ in
     };
   };
 
+  programs.obsidian.enable = true;
+
   programs.git = {
     enable = true;
     settings = {
